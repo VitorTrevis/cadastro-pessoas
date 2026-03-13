@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Pessoas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f4f8;
+    color: #2d3748;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; }
+
+  header {
+    margin-bottom: 2rem;
+    padding: 2rem 2.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: 0 4px 20px rgba(102,126,234,0.35);
+  }
+
+  .header-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  header p { color: rgba(255,255,255,0.75); font-size: 0.88rem; margin-top: 0.2rem; }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+
+  .card h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .card h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background: #667eea;
+    border-radius: 2px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .full { grid-column: 1 / -1; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+
+  label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #4a5568;
+  }
+
+  input, select {
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    color: #2d3748;
+    background: #f7fafc;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+
+  input:focus, select:focus {
+    border-color: #667eea;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.12);
+  }
+
+  .btn-row { display: flex; gap: 0.7rem; margin-top: 1.2rem; }
+
+  .btn {
+    padding: 0.65rem 1.4rem;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .btn-primary { background: #667eea; color: #fff; }
+  .btn-primary:hover { background: #5a6fd8; box-shadow: 0 4px 12px rgba(102,126,234,0.35); }
+  .btn-secondary { background: #edf2f7; color: #4a5568; }
+  .btn-secondary:hover { background: #e2e8f0; }
+
+  /* Search */
+  .search-row {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .search-row input { flex: 1; }
+
+  .badge {
+    background: #ebf4ff;
+    color: #3182ce;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 520px; }
+
+  th {
+    text-align: left;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #718096;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1.5px solid #e2e8f0;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.85rem 0.9rem;
+    font-size: 0.88rem;
+    border-bottom: 1px solid #f0f4f8;
+    color: #2d3748;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #f7fafc; }
+
+  .sexo-tag {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .sexo-M { background: #ebf8ff; color: #2b6cb0; }
+  .sexo-F { background: #fff0f6; color: #b83280; }
+  .sexo-O { background: #f0fff4; color: #276749; }
+
+  .acoes { display: flex; gap: 0.4rem; white-space: nowrap; }
+
+  .btn-sm {
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    border: 1.5px solid transparent;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.15s;
+  }
+
+  .btn-edit { border-color: #e2e8f0; color: #4a5568; background: transparent; }
+  .btn-edit:hover { border-color: #667eea; color: #667eea; }
+  .btn-del { border-color: #e2e8f0; color: #4a5568; background: transparent; }
+  .btn-del:hover { border-color: #fc8181; color: #e53e3e; }
+
+  .empty {
+    text-align: center;
+    padding: 2.5rem;
+    color: #a0aec0;
+    font-size: 0.9rem;
+  }
+
+  /* Modal */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+
+  .modal {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.8rem;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+
+  .modal h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .modal h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background: #667eea;
+    border-radius: 2px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    padding: 0.75rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #fff;
+    background: #2d3748;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.erro { background: #e53e3e; }
+
+  @media (max-width: 540px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .full { grid-column: 1; }
+    th:nth-child(3), td:nth-child(3) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-icon">👥</div>
+    <div>
+      <h1>Cadastro de Pessoas</h1>
+      <p>Gerencie os registros de forma simples e rápida</p>
+    </div>
+  </header>
+
+  <!-- FORMULÁRIO -->
+  <div class="card">
+    <h2>Novo Cadastro</h2>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Nome Completo</label>
+        <input type="text" id="nome" placeholder="Ex: João da Silva" />
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="email" placeholder="email@exemplo.com" />
+      </div>
+      <div class="form-group">
+        <label>Data de Nascimento</label>
+        <input type="date" id="dataNasc" />
+      </div>
+      <div class="form-group">
+        <label>Sexo</label>
+        <select id="sexo">
+          <option value="">Selecione...</option>
+          <option value="M">Masculino</option>
+          <option value="F">Feminino</option>
+          <option value="O">Outro</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="salvar()">Salvar</button>
+      <button class="btn btn-secondary" onclick="limpar()">Limpar</button>
+    </div>
+  </div>
+
+  <!-- LISTA -->
+  <div class="card">
+    <h2>Pessoas Cadastradas</h2>
+    <div class="search-row">
+      <input type="text" id="busca" placeholder="Buscar por nome ou e-mail..." oninput="renderTabela()" />
+      <div class="badge" id="totalBadge">0 registros</div>
+    </div>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th>Nascimento</th>
+          <th>Sexo</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h2>Editar Cadastro</h2>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Nome Completo</label>
+        <input type="text" id="eNome" />
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="eEmail" />
+      </div>
+      <div class="form-group">
+        <label>Data de Nascimento</label>
+        <input type="date" id="eDataNasc" />
+      </div>
+      <div class="form-group">
+        <label>Sexo</label>
+        <select id="eSexo">
+          <option value="">Selecione...</option>
+          <option value="M">Masculino</option>
+          <option value="F">Feminino</option>
+          <option value="O">Outro</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="salvarEdicao()">Salvar Alterações</button>
+      <button class="btn btn-secondary" onclick="fecharModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let pessoas = JSON.parse(localStorage.getItem('pessoas') || '[]');
+  // garante que todos os IDs sejam strings
+  pessoas = pessoas.map(p => ({ ...p, id: String(p.id) }));
+  let editandoId = null;
+
+  function salvarLS() { localStorage.setItem('pessoas', JSON.stringify(pessoas)); }
+
+  function validar(nome, email, data, sexo) {
+    if (!nome.trim() || nome.trim().split(' ').length < 2) return 'Informe o nome completo (nome e sobrenome).';
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Informe um e-mail válido.';
+    if (!data) return 'Informe a data de nascimento.';
+    if (new Date(data) > new Date()) return 'A data de nascimento não pode ser futura.';
+    if (!sexo) return 'Selecione o sexo.';
+    return null;
+  }
+
+  function salvar() {
+    const [nome, email, data, sexo] = ['nome','email','dataNasc','sexo'].map(id => document.getElementById(id).value);
+    const erro = validar(nome, email, data, sexo);
+    if (erro) return toast(erro, true);
+    if (pessoas.some(p => p.email.toLowerCase() === email.toLowerCase())) return toast('E-mail já cadastrado.', true);
+    pessoas.push({ id: String(Date.now()), nome, email, data, sexo });
+    salvarLS(); limpar(); renderTabela(); toast('Cadastro salvo com sucesso!');
+  }
+
+  function limpar() {
+    ['nome','email','dataNasc','sexo'].forEach(id => document.getElementById(id).value = '');
+  }
+
+  function excluirPorEmail(email) {
+
+    pessoas = pessoas.filter(p => p.email !== email);
+    salvarLS(); renderTabela(); toast('Cadastro excluído.');
+  }
+
+  function abrirModal(id) {
+    const p = pessoas.find(x => x.id === id);
+    editandoId = id;
+    document.getElementById('eNome').value = p.nome;
+    document.getElementById('eEmail').value = p.email;
+    document.getElementById('eDataNasc').value = p.data;
+    document.getElementById('eSexo').value = p.sexo;
+    document.getElementById('modalBg').classList.add('open');
+  }
+
+  function fecharModal() {
+    document.getElementById('modalBg').classList.remove('open');
+    editandoId = null;
+  }
+
+  function salvarEdicao() {
+    const [nome, email, data, sexo] = ['eNome','eEmail','eDataNasc','eSexo'].map(id => document.getElementById(id).value);
+    const erro = validar(nome, email, data, sexo);
+    if (erro) return toast(erro, true);
+    if (pessoas.some(p => p.email.toLowerCase() === email.toLowerCase() && p.id !== editandoId)) return toast('E-mail já em uso.', true);
+    const idx = pessoas.findIndex(p => p.id === editandoId);
+    pessoas[idx] = { id: editandoId, nome, email, data, sexo };
+    salvarLS(); renderTabela(); fecharModal(); toast('Cadastro atualizado!');
+  }
+
+  function formatarData(str) {
+    if (!str) return '-';
+    const [y, m, d] = str.split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  const sexoMap = { M: 'Masculino', F: 'Feminino', O: 'Outro' };
+
+  function renderTabela() {
+    const busca = document.getElementById('busca').value.toLowerCase();
+    const lista = pessoas.filter(p => p.nome.toLowerCase().includes(busca) || p.email.toLowerCase().includes(busca));
+    const total = pessoas.length;
+    document.getElementById('totalBadge').textContent = `${total} registro${total !== 1 ? 's' : ''}`;
+
+    const tbody = document.getElementById('tbody');
+    if (lista.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" class="empty">${total === 0 ? 'Nenhuma pessoa cadastrada ainda.' : 'Nenhum resultado encontrado.'}</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = lista.map((p, idx) => `
+      <tr>
+        <td>${p.nome}</td>
+        <td style="color:#718096">${p.email}</td>
+        <td>${formatarData(p.data)}</td>
+        <td><span class="sexo-tag sexo-${p.sexo}">${sexoMap[p.sexo] || p.sexo}</span></td>
+        <td><div class="acoes">
+          <button class="btn-sm btn-edit" onclick="abrirModal('${p.id}')">Editar</button>
+          <button class="btn-sm btn-del" onclick="excluirPorEmail('${p.email}')">Excluir</button>
+        </div></td>
+      </tr>`).join('');
+  }
+
+  let toastTimer;
+  function toast(msg, erro = false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (erro ? ' erro' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.className = 'toast', 3000);
+  }
+
+  document.getElementById('modalBg').addEventListener('click', e => {
+    if (e.target === document.getElementById('modalBg')) fecharModal();
+  });
+
+  renderTabela();
+</script>
+</body>
+</html>
